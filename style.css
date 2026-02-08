@@ -1,0 +1,152 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffe6e6;
+    /* Soft pink background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    text-align: center;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    position: relative;
+    /* Trap the absolute button inside */
+}
+
+h1.question {
+    font-family: 'Dancing Script', cursive;
+    color: #d32f2f;
+    /* Deep red */
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+    /* For the absolute positioning of the No button */
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+#yesBtn {
+    background-color: #ff4081;
+    /* Pink accent */
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+    animation: pulse 2s infinite;
+}
+
+#yesBtn:hover {
+    background-color: #f50057;
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: #e0e0e0;
+    color: #333;
+    position: relative;
+    /* Changed from absolute to relative initially */
+}
+
+/* Success Container */
+.hidden {
+    display: none;
+}
+
+#successContainer {
+    margin-top: 30px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.success-message {
+    font-family: 'Dancing Script', cursive;
+    color: #d32f2f;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+#romanticMeme {
+    max-width: 300px;
+    /* Adjust size as needed */
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 64, 129, 0.7);
+    }
+
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(255, 64, 129, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 64, 129, 0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating Hearts Background (Simple CSS implementation) */
+.hearts-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="%23ffcdd2"/></svg>');
+    opacity: 0.4;
+    z-index: 1;
+    pointer-events: none;
+    animation: heartsMove 60s linear infinite;
+}
+
+@keyframes heartsMove {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 100% 100%;
+    }
+}
